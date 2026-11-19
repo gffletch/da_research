@@ -1487,7 +1487,7 @@
       "url": "https://datatracker.ietf.org/doc/draft-nelson-agent-delegation-receipts/",
       "revision": "-10",
       "origin": "workbook",
-      "degree": 8
+      "degree": 9
     },
     {
       "id": "draft-williams-intent-token",
@@ -4228,7 +4228,7 @@
       ],
       "status": "active",
       "date": "2026-04-30",
-      "degree": 14
+      "degree": 15
     },
     {
       "id": "draft-morrison-alter-uri-scheme",
@@ -6720,7 +6720,7 @@
       "url": "https://datatracker.ietf.org/doc/draft-watts-oauth-agent-revocation-closure/",
       "revision": "-00",
       "origin": "workbook",
-      "degree": 0
+      "degree": 1
     },
     {
       "id": "draft-wei-aic-jwt",
@@ -9065,17 +9065,69 @@
       "degree": 0
     },
     {
+      "id": "ext-user-controlled-authorization-network-ucan-specification-v1",
+      "type": "external-spec",
+      "name": "User Controlled Authorization Network (UCAN) Specification v1.0.0",
+      "summary": "The high-level UCAN specification: a trustless, local-first, user-originated distributed authorization scheme built on public-key-verifiable, delegable capabilities with DID principals and late-bound certificate chains, positioned as a web-friendly successor to SPKI/SDSI and argued against ACLs as a confused-deputy vector. Defines the shared roles (issuer, audience, subject, invoker, executor, revoker, validator, owner), the validity interval of a chain, and a four-part lifecycle: Delegation and Invocation REQUIRED, Promise and Revocation RECOMMENDED.",
+      "long_description": "The high-level UCAN specification: a trustless, local-first, user-originated distributed authorization scheme built on public-key-verifiable, delegable capabilities with DID principals and late-bound certificate chains, positioned as a web-friendly successor to SPKI/SDSI and argued against ACLs as a confused-deputy vector. Defines the shared roles (issuer, audience, subject, invoker, executor, revoker, validator, owner), the validity interval of a chain, and a four-part lifecycle: Delegation and Invocation REQUIRED, Promise and Revocation RECOMMENDED. Version 1.0.0 (`github.com/ucan-wg/spec`; last change 22 Oct 2026, which made canonical signatures mandatory). Editor Brooklyn Zelenka (Witchcraft Software); authors from Protocol Labs, Bluesky and number zero. Published under the Community Specification License. The umbrella document for the four sub-specification rows that follow it. **Added 19 Nov 2026 at the maintainer's request, with its companions.** Its explicit invoker/executor role split is the same delegator-vs-actor distinction the OAuth actor drafts (`draft-mcguinness-oauth-actor-profile`) draw inside token claims.",
+      "category": "delegation",
+      "tab": "Other Standards & Govt",
+      "standards_org": "UCAN Working Group (community spec)",
+      "url": "https://ucan.xyz/specification/",
+      "origin": "workbook",
+      "degree": 1
+    },
+    {
       "id": "ext-ucan-delegation-specification-v1-0-0",
       "type": "external-spec",
       "name": "UCAN Delegation Specification v1.0.0",
       "summary": "Community specification for delegating attenuated authority between DID-identified principals without transferring keys: a signed certificate carrying issuer, audience, subject, a `/`-delimited command path (delegating a command delegates every subpath) and a jq-inspired predicate policy that constrains the arguments of an eventual UCAN Invocation. Validation requires principal alignment (each proof's `aud` equals the next delegation's `iss`, chaining back to the subject) and narrows the chain's validity to the latest `nbf` and earliest `exp`. A `sub: null` 'Powerline' delegation automatically re-delegates all future authority across a principal's agents or devices.",
-      "long_description": "Community specification for delegating attenuated authority between DID-identified principals without transferring keys: a signed certificate carrying issuer, audience, subject, a `/`-delimited command path (delegating a command delegates every subpath) and a jq-inspired predicate policy that constrains the arguments of an eventual UCAN Invocation. Validation requires principal alignment (each proof's `aud` equals the next delegation's `iss`, chaining back to the subject) and narrows the chain's validity to the latest `nbf` and earliest `exp`. A `sub: null` 'Powerline' delegation automatically re-delegates all future authority across a principal's agents or devices. Version 1.0.0 — the RC suffix was dropped 8 Jul 2026 (`github.com/ucan-wg/delegation`). Editor Brooklyn Zelenka (Witchcraft Software); authors from Bluesky, Common Tools, number zero and Decentralised Experience. One of five core UCAN specs (with Invocation, Promise, Revocation and the high-level UCAN spec; libraries in JS, Rust and Go); companions not tracked. **Added 19 Nov 2026 at the maintainer's request.** The leading non-OAuth object-capability design for offline, holder-verifiable attenuated delegation — the corpus previously cited it only indirectly, as a comparison point in Section 1.3 of `draft-niyikiza-oauth-attenuating-agent-tokens` (AAT), alongside Macaroons, SPKI/SDSI and Biscuit. Compare `draft-asor-wimse-agent-delegation-chain` and `draft-hulea-wimse-agent-mandate`, which pursue the same narrow-only, offline-verifiable property inside OAuth/WIMSE. Powerline's null-subject re-delegation has no counterpart in the OAuth chain drafts.",
+      "long_description": "Community specification for delegating attenuated authority between DID-identified principals without transferring keys: a signed certificate carrying issuer, audience, subject, a `/`-delimited command path (delegating a command delegates every subpath) and a jq-inspired predicate policy that constrains the arguments of an eventual UCAN Invocation. Validation requires principal alignment (each proof's `aud` equals the next delegation's `iss`, chaining back to the subject) and narrows the chain's validity to the latest `nbf` and earliest `exp`. A `sub: null` 'Powerline' delegation automatically re-delegates all future authority across a principal's agents or devices. Version 1.0.0 — the RC suffix was dropped 8 Jul 2026 (`github.com/ucan-wg/delegation`). Editor Brooklyn Zelenka (Witchcraft Software); authors from Bluesky, Common Tools, number zero and Decentralised Experience. One of five core UCAN specs (with Invocation, Promise, Revocation and the high-level UCAN spec, all tracked in adjacent rows; libraries in JS, Rust and Go). **Added 19 Nov 2026 at the maintainer's request.** The leading non-OAuth object-capability design for offline, holder-verifiable attenuated delegation — the corpus previously cited it only indirectly, as a comparison point in Section 1.3 of `draft-niyikiza-oauth-attenuating-agent-tokens` (AAT), alongside Macaroons, SPKI/SDSI and Biscuit. Compare `draft-asor-wimse-agent-delegation-chain` and `draft-hulea-wimse-agent-mandate`, which pursue the same narrow-only, offline-verifiable property inside OAuth/WIMSE. Powerline's null-subject re-delegation has no counterpart in the OAuth chain drafts.",
       "category": "identity",
       "tab": "Other Standards & Govt",
       "standards_org": "UCAN Working Group (community spec)",
       "url": "https://ucan.xyz/delegation/",
       "origin": "workbook",
       "degree": 3
+    },
+    {
+      "id": "ext-ucan-invocation-specification-v1-0-0",
+      "type": "external-spec",
+      "name": "UCAN Invocation Specification v1.0.0",
+      "summary": "Defines the format for exercising delegated UCAN authority and for the signed receipts of execution. An Invocation names the invoker (`iss`), subject, optional executor (`aud`), command and arguments, and carries the proof chain of Delegations (`prf`) plus a nonce and expiry; a `cause` field links it to the Receipt that triggered it. Separates granting authority from commanding its use (the spec's 'car keys' example) and adds invoker and executor roles to the delegator/delegate pair. Executors SHOULD require a closed-loop proof chain by default.",
+      "long_description": "Defines the format for exercising delegated UCAN authority and for the signed receipts of execution. An Invocation names the invoker (`iss`), subject, optional executor (`aud`), command and arguments, and carries the proof chain of Delegations (`prf`) plus a nonce and expiry; a `cause` field links it to the Receipt that triggered it. Separates granting authority from commanding its use (the spec's 'car keys' example) and adds invoker and executor roles to the delegator/delegate pair. Executors SHOULD require a closed-loop proof chain by default. Version 1.0.0, released 8 Jul 2026 alongside Delegation (`github.com/ucan-wg/invocation`). Editors Brooklyn Zelenka (Witchcraft Software) and Irakli Gozalishvili (Protocol Labs); authors also from Oxide Computer and Decentralised Experience. Depends on UCAN Delegation. **Added 19 Nov 2026 with the UCAN companion set.** Invocation-plus-receipt is the layer the corpus's receipt drafts work at — compare `draft-nelson-agent-delegation-receipts`, which binds an agent action's receipt to the delegation that authorised it. The 'authority is not intent' argument is the same one the corpus's Intent Token COLLISION drafts make from the OAuth side.",
+      "category": "audit",
+      "tab": "Other Standards & Govt",
+      "standards_org": "UCAN Working Group (community spec)",
+      "url": "https://ucan.xyz/invocation/",
+      "origin": "workbook",
+      "degree": 1
+    },
+    {
+      "id": "ext-ucan-promise-specification-draft",
+      "type": "external-spec",
+      "name": "UCAN Promise Specification (draft)",
+      "summary": "Extends UCAN Invocation with distributed promise pipelining: an Invocation can reference the not-yet-available output of another Invocation by its Action Identifier (ActID, the content address of the Action), so chained tasks run without a round trip per step and without every node staying online. Input addressing doubles as a global memoization table for receipts.",
+      "long_description": "Extends UCAN Invocation with distributed promise pipelining: an Invocation can reference the not-yet-available output of another Invocation by its Action Identifier (ActID, the content address of the Action), so chained tasks run without a round trip per step and without every node staying online. Input addressing doubles as a global memoization table for receipts. Marked **draft** on ucan.xyz and RECOMMENDED, not REQUIRED, by the high-level spec. The `github.com/ucan-wg/promise` repo holds only an empty 2023 commit, so the site page is the only published text. **Added 19 Nov 2026 with the UCAN companion set.** The most peripheral of the five to delegated authorization — it is about composing executions, not authority — kept for family completeness. Relevant where an agent's later step consumes an earlier step's output under the same delegated authority.",
+      "category": "audit",
+      "tab": "Other Standards & Govt",
+      "standards_org": "UCAN Working Group (community spec)",
+      "url": "https://ucan.xyz/promise/",
+      "origin": "workbook",
+      "degree": 0
+    },
+    {
+      "id": "ext-ucan-revocation-specification-v1-0-0-rc-1",
+      "type": "external-spec",
+      "name": "UCAN Revocation Specification v1.0.0-rc.1",
+      "summary": "Defines how a UCAN Delegation is revoked after issuance: any issuer earlier in a proof chain can send an unforgeable `ucan/revoke` message naming a later Delegation by its canonical CID, and the right to revoke can itself be delegated to a principal outside the chain. The agent controlling a resource MUST keep a revocation store for its subject and ignore any matching Delegation during chain validation; revocations can be gossiped store-and-forward. Positioned as a last line of defence — short expiry and narrow scope are preferred because they need no extra information offline.",
+      "long_description": "Defines how a UCAN Delegation is revoked after issuance: any issuer earlier in a proof chain can send an unforgeable `ucan/revoke` message naming a later Delegation by its canonical CID, and the right to revoke can itself be delegated to a principal outside the chain. The agent controlling a resource MUST keep a revocation store for its subject and ignore any matching Delegation during chain validation; revocations can be gossiped store-and-forward. Positioned as a last line of defence — short expiry and narrow scope are preferred because they need no extra information offline. Still at **1.0.0-rc.1** (Apr 2025; `github.com/ucan-wg/revocation`) — the one core UCAN spec that did not move to 1.0.0 in July 2026. Editor Brooklyn Zelenka; authors from Fission and Protocol Labs. Depends on Delegation and Invocation. **Added 19 Nov 2026 with the UCAN companion set.** Revocation in a partition-tolerant, offline-verifiable chain is the problem `draft-watts-oauth-agent-revocation-closure` raises from the OAuth side (invalidating a credential does not close every path from revoked authority to effect); UCAN's answer is a per-resource revocation store checked against every proof. Delegable revocation authority has no direct counterpart in the OAuth chain drafts.",
+      "category": "identity",
+      "tab": "Other Standards & Govt",
+      "standards_org": "UCAN Working Group (community spec)",
+      "url": "https://ucan.xyz/revocation/",
+      "origin": "workbook",
+      "degree": 1
     },
     {
       "id": "ext-nist-nccoe-concept-paper-accelerating-the-adoption-of-softwa",
@@ -18955,6 +19007,13 @@
       "label": "Cites RFC in annotation"
     },
     {
+      "source": "ext-user-controlled-authorization-network-ucan-specification-v1",
+      "target": "draft-mcguinness-oauth-actor-profile",
+      "type": "references",
+      "origin": "derived",
+      "label": "Named in corpus annotation"
+    },
+    {
       "source": "ext-ucan-delegation-specification-v1-0-0",
       "target": "draft-niyikiza-oauth-attenuating-agent-tokens",
       "type": "references",
@@ -18971,6 +19030,20 @@
     {
       "source": "ext-ucan-delegation-specification-v1-0-0",
       "target": "draft-hulea-wimse-agent-mandate",
+      "type": "references",
+      "origin": "derived",
+      "label": "Named in corpus annotation"
+    },
+    {
+      "source": "ext-ucan-invocation-specification-v1-0-0",
+      "target": "draft-nelson-agent-delegation-receipts",
+      "type": "references",
+      "origin": "derived",
+      "label": "Named in corpus annotation"
+    },
+    {
+      "source": "ext-ucan-revocation-specification-v1-0-0-rc-1",
+      "target": "draft-watts-oauth-agent-revocation-closure",
       "type": "references",
       "origin": "derived",
       "label": "Named in corpus annotation"
