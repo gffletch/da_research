@@ -664,7 +664,7 @@ a.detail-link:hover { background: var(--ink); color: var(--paper); }
 {
   "@meta": {
     "schema_version": "2.0",
-    "generated_at": "2026-11-02",
+    "generated_at": "2026-11-19",
     "title": "IETF AI Agent Authorization & Delegation Knowledge Graph",
     "description": "Knowledge graph of the delegated-authorization-for-AI-agents corpus. Each node is a corpus entry (RFC, working-group draft, individual draft, external spec, academic paper, blog post, or implementation). Each edge is a typed relationship. Derived from delegated_authorization_research.xlsx, with a curated overlay preserving hand-written analysis. Designed to be queryable by a graph database, ingestible by a RAG system (each node carries a long_description usable as a retrieval chunk), and renderable as a node-link visualization.",
     "node_types": {
@@ -1407,7 +1407,7 @@ a.detail-link:hover { background: var(--ink); color: var(--paper); }
       ],
       "status": "active",
       "date": "2026-03-01",
-      "degree": 10
+      "degree": 11
     },
     {
       "id": "draft-singla-agent-identity-protocol",
@@ -5941,7 +5941,7 @@ a.detail-link:hover { background: var(--ink); color: var(--paper); }
       "url": "https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/",
       "revision": "-01",
       "origin": "workbook",
-      "degree": 6
+      "degree": 7
     },
     {
       "id": "draft-hamr-oauth-agent-delegation",
@@ -7540,7 +7540,7 @@ a.detail-link:hover { background: var(--ink); color: var(--paper); }
       "url": "https://datatracker.ietf.org/doc/draft-hulea-wimse-agent-mandate/",
       "revision": "-00",
       "origin": "workbook",
-      "degree": 1
+      "degree": 2
     },
     {
       "id": "draft-liu-mcguinness-oauth-bounded-work",
@@ -9726,6 +9726,19 @@ a.detail-link:hover { background: var(--ink); color: var(--paper); }
       "url": "https://w3c.github.io/vc-charter-2026/",
       "origin": "workbook",
       "degree": 0
+    },
+    {
+      "id": "ext-ucan-delegation-specification-v1-0-0",
+      "type": "external-spec",
+      "name": "UCAN Delegation Specification v1.0.0",
+      "summary": "Community specification for delegating attenuated authority between DID-identified principals without transferring keys: a signed certificate carrying issuer, audience, subject, a `/`-delimited command path (delegating a command delegates every subpath) and a jq-inspired predicate policy that constrains the arguments of an eventual UCAN Invocation. Validation requires principal alignment (each proof's `aud` equals the next delegation's `iss`, chaining back to the subject) and narrows the chain's validity to the latest `nbf` and earliest `exp`. A `sub: null` 'Powerline' delegation automatically re-delegates all future authority across a principal's agents or devices.",
+      "long_description": "Community specification for delegating attenuated authority between DID-identified principals without transferring keys: a signed certificate carrying issuer, audience, subject, a `/`-delimited command path (delegating a command delegates every subpath) and a jq-inspired predicate policy that constrains the arguments of an eventual UCAN Invocation. Validation requires principal alignment (each proof's `aud` equals the next delegation's `iss`, chaining back to the subject) and narrows the chain's validity to the latest `nbf` and earliest `exp`. A `sub: null` 'Powerline' delegation automatically re-delegates all future authority across a principal's agents or devices. Version 1.0.0 — the RC suffix was dropped 8 Jul 2026 (`github.com/ucan-wg/delegation`). Editor Brooklyn Zelenka (Witchcraft Software); authors from Bluesky, Common Tools, number zero and Decentralised Experience. One of five core UCAN specs (with Invocation, Promise, Revocation and the high-level UCAN spec; libraries in JS, Rust and Go); companions not tracked. **Added 19 Nov 2026 at the maintainer's request.** The leading non-OAuth object-capability design for offline, holder-verifiable attenuated delegation — the corpus previously cited it only indirectly, as a comparison point in Section 1.3 of `draft-niyikiza-oauth-attenuating-agent-tokens` (AAT), alongside Macaroons, SPKI/SDSI and Biscuit. Compare `draft-asor-wimse-agent-delegation-chain` and `draft-hulea-wimse-agent-mandate`, which pursue the same narrow-only, offline-verifiable property inside OAuth/WIMSE. Powerline's null-subject re-delegation has no counterpart in the OAuth chain drafts.",
+      "category": "identity",
+      "tab": "Other Standards & Govt",
+      "standards_org": "UCAN Working Group (community spec)",
+      "url": "https://ucan.xyz/delegation/",
+      "origin": "workbook",
+      "degree": 3
     },
     {
       "id": "ext-nist-nccoe-concept-paper-accelerating-the-adoption-of-softwa",
@@ -19603,6 +19616,27 @@ a.detail-link:hover { background: var(--ink); color: var(--paper); }
       "type": "references",
       "origin": "derived",
       "label": "Cites RFC in annotation"
+    },
+    {
+      "source": "ext-ucan-delegation-specification-v1-0-0",
+      "target": "draft-niyikiza-oauth-attenuating-agent-tokens",
+      "type": "references",
+      "origin": "derived",
+      "label": "Named in corpus annotation"
+    },
+    {
+      "source": "ext-ucan-delegation-specification-v1-0-0",
+      "target": "draft-asor-wimse-agent-delegation-chain",
+      "type": "references",
+      "origin": "derived",
+      "label": "Named in corpus annotation"
+    },
+    {
+      "source": "ext-ucan-delegation-specification-v1-0-0",
+      "target": "draft-hulea-wimse-agent-mandate",
+      "type": "references",
+      "origin": "derived",
+      "label": "Named in corpus annotation"
     },
     {
       "source": "paper-authorization-propagation-in-multi-agent-ai-systems-identity",

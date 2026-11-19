@@ -12,10 +12,10 @@ check: 2 Nov 2026).
 
 **Canonical (the source of truth — update these):**
 
-- `delegated_authorization_research.xlsx` — the bibliography. **802 sources**
+- `delegated_authorization_research.xlsx` — the bibliography. **803 sources**
   across 8 tabs (Index + 7 content tabs).
-- `agent_authz_graph.json` — RAG-ready knowledge graph: **832 nodes, 1061 edges**,
-  in sync with the workbook as of 2 Nov 2026. **Generated, not hand-edited** —
+- `agent_authz_graph.json` — RAG-ready knowledge graph: **833 nodes, 1064 edges**,
+  in sync with the workbook as of 19 Nov 2026. **Generated, not hand-edited** —
   `build_graph.py` derives it from the workbook. Every node and edge carries an
   `origin` field (`curated` / `mission-manifest` / `workbook` / `derived`); only
   `curated` survives a rebuild, so hand-written analysis is safe but derived
@@ -68,7 +68,7 @@ Both still exist from the original session if needed.
 | Active IETF Drafts         | 554   | **★ Where the action is.** WG + individual drafts.     |
 | Mission-Bound (Pre-pub)    | 50    | McGuinness GitHub-only family. Venue split, not topic. |
 | OpenID Foundation          | 11    | Final + draft OIDF specs.                              |
-| Other Standards & Govt     | 7     | Kantara, W3C, NIST, EU AI Act, NSA MCP CSI.            |
+| Other Standards & Govt     | 8     | Kantara, W3C, UCAN Delegation, NIST, EU AI Act, NSA.   |
 | Academic Papers            | 12    | arXiv + IEEE.                                          |
 | Industry & Implementations | 163   | Vendor blogs, reference impls, full Control Plane blog.|
 
@@ -570,7 +570,9 @@ and move any newly filed row out of the Mission-Bound tab.
 workbook (28 Oct: 823 / 1049, then 1054 after the two same-day follow-up commits;
 29 Sep: 725 / 952). The OAuth pass took it to 828 / 1058 (+7 / −2 nodes from five
 additions and two in-place renames, +4 derived edges); the WIMSE pass to 832 / 1061
-(+5 / −1 nodes, +5 / −2 derived edges). Substrate 30, collisions 0 throughout. `build_graph.py` derives it; adding a source no
+(+5 / −1 nodes, +5 / −2 derived edges). **19 Nov 2026:** UCAN Delegation v1.0.0
+added to Other Standards at the maintainer's request → 833 / 1064 (+1 node, +3
+derived `references` edges to AAT, asor and hulea). Substrate 30, collisions 0 throughout. `build_graph.py` derives it; adding a source no
 longer requires touching that file. Edge provenance: 116 curated (the original
 hand-written analysis, preserved and unchanged), 688 `composes` from the
 Mission-Bound family manifest (598 on 29 Sep — 5 new drafts plus references grown

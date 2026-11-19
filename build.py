@@ -3724,6 +3724,12 @@ other_rows = [
      "W3C",
      "Confidence Method and Rendering Methods exclusion periods ended 29 March 2026 — these are the v2.1 sibling specs to watch."),
 
+    ("UCAN Delegation Specification v1.0.0",
+     "Community specification for delegating attenuated authority between DID-identified principals without transferring keys: a signed certificate carrying issuer, audience, subject, a `/`-delimited command path (delegating a command delegates every subpath) and a jq-inspired predicate policy that constrains the arguments of an eventual UCAN Invocation. Validation requires principal alignment (each proof's `aud` equals the next delegation's `iss`, chaining back to the subject) and narrows the chain's validity to the latest `nbf` and earliest `exp`. A `sub: null` 'Powerline' delegation automatically re-delegates all future authority across a principal's agents or devices.",
+     "https://ucan.xyz/delegation/",
+     "UCAN Working Group (community spec)",
+     "Version 1.0.0 — the RC suffix was dropped 8 Jul 2026 (`github.com/ucan-wg/delegation`). Editor Brooklyn Zelenka (Witchcraft Software); authors from Bluesky, Common Tools, number zero and Decentralised Experience. One of five core UCAN specs (with Invocation, Promise, Revocation and the high-level UCAN spec; libraries in JS, Rust and Go); companions not tracked. **Added 19 Nov 2026 at the maintainer's request.** The leading non-OAuth object-capability design for offline, holder-verifiable attenuated delegation — the corpus previously cited it only indirectly, as a comparison point in Section 1.3 of `draft-niyikiza-oauth-attenuating-agent-tokens` (AAT), alongside Macaroons, SPKI/SDSI and Biscuit. Compare `draft-asor-wimse-agent-delegation-chain` and `draft-hulea-wimse-agent-mandate`, which pursue the same narrow-only, offline-verifiable property inside OAuth/WIMSE. Powerline's null-subject re-delegation has no counterpart in the OAuth chain drafts."),
+
     ("NIST NCCoE Concept Paper — Accelerating the Adoption of Software and AI Agent Identity and Authorization",
      "US government concept paper proposing a National Cybersecurity Center of Excellence demonstration project for AI agent identity and authorization using OAuth 2.0, SPIFFE/SPIRE, and MCP; explicitly asks whether existing identity standards can serve AI agents without new standards and invites industry collaboration.",
      "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd",
@@ -4860,7 +4866,7 @@ idx_data = [
      len(mission_rows), "Pre-publication, not IETF documents. The standing watch item fired on 22 Oct 2026: draft-mcguinness-oauth-mission-resource-access was filed on Datatracker and moved to the Active IETF Drafts tab, joining draft-mcguinness-oauth-mission — re-verified 28 Oct 2026 against all 52 manifest slugs. Upstream grew 47 -> 52 in the twenty-nine days to 28 Oct (+5 rows here: derivation-limits, submission-evidence, request-provenance, approved-set-verification, device-authorization; -1 for the move). No renames, and the manifest schema is unchanged since the 4 Sep rewrite."),
     ("OpenID Foundation", "Final and draft OIDF specs and the Oct 2025 Agentic AI whitepaper: AuthZEN (incl. the new ARAP profile), Shared Signals/CAEP, FAPI 2.0, HEART.",
      len(oidf_rows), "Mostly Final. AuthZEN Access Request & Approval Profile (ARAP) was adopted as a WG draft May 2026, Draft 1 published 3 Jun 2026."),
-    ("Other Standards & Govt", "Kantara UMA 2.0, W3C VCs, NIST AI initiative, EU AI Act compliance dates.",
+    ("Other Standards & Govt", "Kantara UMA 2.0, W3C VCs, the UCAN Delegation capability spec, NIST AI initiative, EU AI Act compliance dates.",
      len(other_rows), "VC v2.1 First Public Working Draft is the active piece."),
     ("Academic Papers", "arXiv preprints and IEEE conference papers on delegated authz and workload identity.",
      len(academic_rows), "Mostly settled; the 2025 South et al. paper is the most-cited foundation."),
