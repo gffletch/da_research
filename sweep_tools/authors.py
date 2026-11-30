@@ -6,7 +6,10 @@ without a known id, and diff against the corpus.
 
 Output includes Replaced predecessors and decades-old drafts (Hardt's 2010s
 OAuth work) — check state/date before calling anything a gap.
-Keep PERSONS in sync with the author list in CLAUDE.md.
+Keep PERSONS in sync with the author list in CLAUDE.md. Morrison (161913) is
+pick-on-merit since 30 Nov 2026 — still enumerated so new drafts get a decision,
+but untracked Morrison slugs are expected; record drops on the
+`morrison-mcp-dns-discovery` row.
 """
 import sys
 from dtlib import get, docs_by_name, draft_state

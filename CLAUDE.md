@@ -12,9 +12,9 @@ window 27 Oct–30 Nov).
 
 **Canonical (the source of truth — update these):**
 
-- `delegated_authorization_research.xlsx` — the bibliography. **908 sources**
+- `delegated_authorization_research.xlsx` — the bibliography. **887 sources**
   across 8 tabs (Index + 7 content tabs).
-- `agent_authz_graph.json` — RAG-ready knowledge graph: **938 nodes, 1125 edges**,
+- `agent_authz_graph.json` — RAG-ready knowledge graph: **917 nodes, 1124 edges**,
   in sync with the workbook as of 30 Nov 2026. **Generated, not hand-edited** —
   `build_graph.py` derives it from the workbook. Every node and edge carries an
   `origin` field (`curated` / `mission-manifest` / `workbook` / `derived`); only
@@ -71,7 +71,7 @@ Both still exist from the original session if needed.
 | -------------------------- | ----- | ------------------------------------------------------ |
 | Index                      | cover | Auto-summed; TOTAL row moves when tabs are added       |
 | Published RFCs             | 6     | Stable primitives, RFC 10017, and RFC 10070 (ex-rfc7523bis, moved 30 Nov 2026). |
-| Active IETF Drafts         | 648   | **★ Where the action is.** WG + individual drafts + WG charters. |
+| Active IETF Drafts         | 627   | **★ Where the action is.** WG + individual drafts + WG charters. |
 | Mission-Bound (Pre-pub)    | 50    | McGuinness GitHub-only family. Venue split, not topic. |
 | OpenID Foundation          | 11    | Final + draft OIDF specs.                              |
 | Other Standards & Govt     | 12    | Kantara, W3C, UCAN (5 core specs), NIST, EU AI Act, NSA.|
@@ -245,8 +245,19 @@ Still useful as a mental model when placing new drafts:
   co-authored draft found only by person id 161913). Taken in full under the standing
   rule, but **coherence is slipping the way Watts's did** — about half the new drafts
   are peripheral (deep-space relay storage, anti-cloaking, threshold key custody,
-  session wake) and are flagged as such in their rows. **Maintainer decision pending:**
-  keep take-in-full, or switch Morrison to pick-on-merit as Watts was on 28 Oct.
+  session wake) and are flagged as such in their rows.
+  **DECIDED 30 Nov 2026 (maintainer): Morrison is now PICK-ON-MERIT, like Watts.**
+  13 of 34 kept — the drafts about agent authority, delegation, consent and approval:
+  `mcp-dns-discovery` (the `~handle` anchor), `acts-for`, `consent-settlement`,
+  `identity-accord`, `solo-agent-earn-registration`, `ot-command-authority`,
+  `command-authority-long-delay`, `org-alter-policy-provision`, `binding-moment-envelope`,
+  `cross-handle-compute-lease`, `identity-attributed-commits`, plus the co-authored
+  `morrison-schrock-identity-evidence-binding` (also Schrock, who stays take-in-full) and
+  `ashcroft-approval-record`. **21 dropped**, including two of the original six
+  (`identity-pronouns`, `agent-channel-fan-out`) and the tool-surface IANA registry.
+  **The `mcp-dns-discovery` row's comments are the pointer to the whole suite**: they list
+  every dropped slug and link the Datatracker search (person id 161913 for the complete
+  set). New Morrison drafts: pick on merit and record the drop on that row.
 
 - **Sharif** (person 161179). A primary body of work as of 26 Aug 2026 — **15 drafts**
   as of 28 Oct 2026 (`sharif-typed-evidence-record` added), all tracked. `sharif-agent-trust-enforcement` (-00, 27 Aug 2026) was added on
@@ -410,7 +421,7 @@ Standard workflow (Claude Code + git):
 ## Placement rules within tabs
 
 - **Active IETF Drafts:** loose grouping by author cluster, then by submission
-  date. Do NOT rely on absolute row numbers — the tab is 648 rows and they
+  date. Do NOT rely on absolute row numbers — the tab is 627 rows and they
   shift with every sweep; locate clusters by draft-name search instead. The
   early McGuinness cluster still sits near `draft-mw-oauth-actor-chain`, which
   is kept adjacent because it directly responds to his Actor Profile. Each
@@ -610,12 +621,15 @@ and move any newly filed row out of the Mission-Bound tab.
   should share the AIMS vectors' inclusive rule (age equal to the max is still fresh).
   Not yet settled in `jackson-wimse-evaluation`.
 - **`draft-dyer-delegation-token`** — still not on Datatracker (re-checked 30 Nov 2026).
-- **Morrison take-in-full** — maintainer decision pending (see the author entry).
+- ~~Morrison take-in-full~~ — **RESOLVED 30 Nov 2026:** switched to pick-on-merit; 21 rows
+  dropped, pointer note on `morrison-mcp-dns-discovery` (see the author entry).
 - **Not a pending draft:** `draft-mcguinness-oauth-deferred-code`, linked from Karl's
   1 Nov list post, is a GitHub prototype repo for early DTR experiments that he
   calls "not publication-track". It is noted on the DTR row; do not watch for it.
 
-**Graph — REBUILT 30 Nov 2026.** Now **938 nodes / 1125 edges**: +101 nodes for the
+**Graph — REBUILT 30 Nov 2026**, twice. After the Morrison cut (−21 rows) it is **917 nodes /
+1124 edges** (−21 nodes, −1 derived edge; no curated content hung off any dropped row).
+The sweep build itself was **938 nodes / 1125 edges**: +101 nodes for the
 101 new rows, with substrate unchanged at 30 and collisions at 0, which confirms the
 Birkholz fork fix. Edges: 116 curated (unchanged), 682 `composes` (688 before;
 `MISSION_FAMILY` re-synced from a manifest whose `references` changed in 11 entries,
@@ -980,7 +994,7 @@ narration of each pair.
   agent-authorization work. 3 of 23 are tracked (including
   `das-agentic-tool-binding`, which `hamr-oauth-agent-delegation` references
   normatively). **The take-in-full rule is for authors whose whole output is
-  agent authority (McGuinness, Schrock, Morrison, Sharif), not for anyone with
+  agent authority (McGuinness, Schrock, Sharif; Morrison until 30 Nov 2026), not for anyone with
   many drafts.** Revisit if an agent-facing subset develops independently.
 - **Two competing attenuated-delegation chain profiles arrived in the same week**
   and are the sweep's most on-charter additions: `asor-wimse-agent-delegation-chain`
