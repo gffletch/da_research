@@ -5,17 +5,17 @@ work on how authority delegates from humans to AI agents. Maintained as a living
 research artifact; updated additively as new drafts and blog posts appear.
 
 Maintainer is an IAM/delegated-authz expert. Date context: current entries
-dated through early Nov 2026 (last full sweep: 28 Oct 2026; OAuth + WIMSE list
-check: 2 Nov 2026).
+dated through end Nov 2026 (last full sweep: 30 Nov 2026, covering IETF 127;
+window 27 Oct–30 Nov).
 
 ## Files
 
 **Canonical (the source of truth — update these):**
 
-- `delegated_authorization_research.xlsx` — the bibliography. **807 sources**
+- `delegated_authorization_research.xlsx` — the bibliography. **908 sources**
   across 8 tabs (Index + 7 content tabs).
-- `agent_authz_graph.json` — RAG-ready knowledge graph: **837 nodes, 1067 edges**,
-  in sync with the workbook as of 19 Nov 2026. **Generated, not hand-edited** —
+- `agent_authz_graph.json` — RAG-ready knowledge graph: **938 nodes, 1125 edges**,
+  in sync with the workbook as of 30 Nov 2026. **Generated, not hand-edited** —
   `build_graph.py` derives it from the workbook. Every node and edge carries an
   `origin` field (`curated` / `mission-manifest` / `workbook` / `derived`); only
   `curated` survives a rebuild, so hand-written analysis is safe but derived
@@ -64,13 +64,13 @@ Both still exist from the original session if needed.
 | Tab                        | Count | Notes                                                  |
 | -------------------------- | ----- | ------------------------------------------------------ |
 | Index                      | cover | Auto-summed; TOTAL row moves when tabs are added       |
-| Published RFCs             | 5     | Stable primitives, plus RFC 10017 for WG completeness. |
-| Active IETF Drafts         | 554   | **★ Where the action is.** WG + individual drafts.     |
+| Published RFCs             | 6     | Stable primitives, RFC 10017, and RFC 10070 (ex-rfc7523bis, moved 30 Nov 2026). |
+| Active IETF Drafts         | 648   | **★ Where the action is.** WG + individual drafts + WG charters. |
 | Mission-Bound (Pre-pub)    | 50    | McGuinness GitHub-only family. Venue split, not topic. |
 | OpenID Foundation          | 11    | Final + draft OIDF specs.                              |
 | Other Standards & Govt     | 12    | Kantara, W3C, UCAN (5 core specs), NIST, EU AI Act, NSA.|
 | Academic Papers            | 12    | arXiv + IEEE.                                          |
-| Industry & Implementations | 163   | Vendor blogs, reference impls, full Control Plane blog.|
+| Industry & Implementations | 169   | Vendor blogs, reference impls, full Control Plane blog.|
 
 Row schema:
 
@@ -99,7 +99,10 @@ Still useful as a mental model when placing new drafts:
 
 - **Karl McGuinness** (Independent, former Okta SVP & Chief Product Architect).
   Most concentrated single-author body of work in the corpus — currently:
-  - **21 active Datatracker drafts** as author, **zero expired** — verified by
+  - **24 active Datatracker drafts** as author, **1 expired** (`oauth-insufficient-claims`,
+    28 Nov 2026), 2 Replaced — re-counted by person id on 30 Nov 2026, which
+    added four (`oauth-cimd-sw-stmt`, `-registration`, `-lifecycle`,
+    `oauth-grant-catalog`). Earlier: verified by
     **person-id enumeration** (person 141623) on 28 Oct 2026, superseding the
     29 Sep prefix count of 15, and re-run 2 Nov 2026, which found
     `mcguinness-oauth-client-ip-ranges` (-00, 28 Oct, with Xiaoyi Zhang;
@@ -148,8 +151,10 @@ Still useful as a mental model when placing new drafts:
   - **1 OIDF profile** in OpenID Foundation tab: AuthZEN Access Request &
     Approval Profile (ARAP) — adopted as WG draft May 2026, Draft 1 published
     3 Jun 2026
-  - **84 blog entries** at `notes.karlmcguinness.com` ("Control Plane"), all now
-    in the Industry & Implementations tab (5 added 28 Oct 2026 — the blog resumed
+  - **89 blog entries** at `notes.karlmcguinness.com` ("Control Plane"), all now
+    in the Industry & Implementations tab (5 more added 30 Nov 2026 — client instances,
+    CIMD software statements, super-agents, **Agent Principal Profiles** (not yet a
+    draft — see watch list) and the PAP Mission extension; 5 added 28 Oct 2026 — the blog resumed
     on 13 Oct after ten quiet weeks, with a gateway/AuthZEN arc) — verified 26 Aug 2026 as complete
     coverage of the live site, with no dead links. Major arcs: Agent Control Points
     (Aug 2026), the Mission-Bound Authorization handbook + 5 series indexes
@@ -200,6 +205,8 @@ Still useful as a mental model when placing new drafts:
     Hardt's (`hardt-aauth-protocol-00`, Apr 2026). Hardt replied that he is at
     -12 (not on Datatracker as of 2 Nov) and that **an AAuth WG has been proposed
     at the OpenID Foundation** — if it charters, AAuth's venue moves to OIDF.
+    Rosenberg presented in OAuth at IETF 127 (18 Nov); Parecki called it a profile
+    of OAuth building blocks. Hardt's -12 is **still not on Datatracker** (30 Nov 2026).
 
 - **Larry Lewis**. `agent-trust-protocol/atp-core` (Industry tab, row 5).
   Acronym near-collision with `draft-sharif-attp` — different designs:
@@ -228,6 +235,12 @@ Still useful as a mental model when placing new drafts:
   make it worth watching: it is the only body of work here that treats an
   **owner-less agent** as a first-class economic principal, and its three-tier
   actor taxonomy restates the actor-chain question in a non-OAuth substrate.
+  **30 Nov 2026: +12** (11 `morrison-` drafts plus `ashcroft-approval-record`, a
+  co-authored draft found only by person id 161913). Taken in full under the standing
+  rule, but **coherence is slipping the way Watts's did** — about half the new drafts
+  are peripheral (deep-space relay storage, anti-cloaking, threshold key custody,
+  session wake) and are flagged as such in their rows. **Maintainer decision pending:**
+  keep take-in-full, or switch Morrison to pick-on-merit as Watts was on 28 Oct.
 
 - **Sharif** (person 161179). A primary body of work as of 26 Aug 2026 — **15 drafts**
   as of 28 Oct 2026 (`sharif-typed-evidence-record` added), all tracked. `sharif-agent-trust-enforcement` (-00, 27 Aug 2026) was added on
@@ -236,7 +249,8 @@ Still useful as a mental model when placing new drafts:
   Note the acronym near-collision between `sharif-attp` (discrete L0–L4 trust
   levels) and Lewis's `atp-core` (continuous 0.0–1.0 scoring); the new
   enforcement draft continues the L0–L4 design into a Kubernetes admission path.
-  Re-verified complete 29 Sep 2026 — still 14, no gaps.
+  Re-verified complete 29 Sep 2026 — still 14, no gaps. **16 as of 30 Nov 2026**
+  (`sharif-mars-rating` added — peripheral, an AI-adversary resistance rating).
 
 - **Schrock** (person 163567, EMILIA Protocol, Inc.). Take-in-full.
   **Correction made 29 Sep 2026:** the 26 Aug sweep recorded
@@ -263,7 +277,10 @@ Still useful as a mental model when placing new drafts:
   authority-graph validation, continuity evidence, the two non-collapse drafts,
   control envelope, FIC continuity). Handle like `das-`: pick on merit, record the
   drop. Note AID-1's base architecture (`watts-ai-identity`) was only added 28 Oct,
-  though its conformance companion was tracked from 4 Sep.
+  though its conformance companion was tracked from 4 Sep. **30 Nov 2026: 14** —
+  `watts-sink-attested-closure` (evidence format for revocation closure) picked; ~15
+  further November filings (scientific constitutional law, measurement, research
+  evidence) dropped.
 
 - **Drake** (person 160218, 1id.com). **A new four-draft agent-identity family,
   taken together, added 29 Sep 2026** — problem statement, DNS/RDAP resolution,
@@ -283,6 +300,7 @@ tracked for the subset that touches delegated authorization.
 | Source | Fetch | Rule |
 | ------ | ----- | ---- |
 | IETF Datatracker | tastypie API via `curl` (never WebFetch); `name__contains=<kw>` + `time__gte=` to discover, `name__in=` batches of ~25 to refresh | Filtered — see the curation bar below |
+| **IETF group state** (added 30 Nov 2026) | `/api/v1/group/groupevent/?group__acronym=<g>` for charter approvals and milestone changes, plus `/api/v1/group/group/?acronym__in=…` state; IETF-meeting minutes via `/meeting/<n>/materials/minutes-<n>-<group>-NN.md` (HTML — strip tags) | **Governance signal.** Document queries never surface a charter — AGENTPROTO and DAWN were both chartered in Oct 2026 and missed by the 28 Oct sweep |
 | Karl McGuinness — Control Plane (`notes.karlmcguinness.com`) | `/index.xml` RSS **union** hrefs scraped from `/mission-handbook/` and `/mission-handbook/read/` — the handbook chapters are not in the feed | **Take in full** |
 | Mission-Bound family (`github.com/mcguinness/mission-bound-authorization`) | `family-manifest.json` at repo root is the source of truth | **Take in full** |
 | **Heather Flanagan — standards-tracker** (`github.com/hlflanagan/standards-tracker`) | Daily CSV+MD at `reports/YYYY-MM-DD-ietf-identity-ai-watch.csv`, raw from `raw.githubusercontent.com`. CC0. Runs 14:00 UTC daily via GitHub Actions. | **Cross-check, do not ingest.** Use it to find what our own sweeps missed |
@@ -377,7 +395,7 @@ Standard workflow (Claude Code + git):
 ## Placement rules within tabs
 
 - **Active IETF Drafts:** loose grouping by author cluster, then by submission
-  date. Do NOT rely on absolute row numbers — the tab is 554 rows and they
+  date. Do NOT rely on absolute row numbers — the tab is 648 rows and they
   shift with every sweep; locate clusters by draft-name search instead. The
   early McGuinness cluster still sits near `draft-mw-oauth-actor-chain`, which
   is kept adjacent because it directly responds to his Actor Profile. Each
@@ -387,7 +405,9 @@ Standard workflow (Claude Code + git):
   Datatracker sweep, alphabetical within the block), then the two 28 Oct blocks
   (governance events + take-in-full families + Watts picks, then the general sweep
   plus OAuth/WIMSE list pass, alphabetical), then the two small 2 Nov list-check
-  blocks, OAuth then WIMSE (each alphabetical). New drafts from a tracked
+  blocks, OAuth then WIMSE (each alphabetical), then the two 30 Nov blocks
+  (AGENTPROTO + DAWN charters and take-in-full families, then the general sweep
+  plus list pass, alphabetical). New drafts from a tracked
   author go with the relevant block, not next to their cluster.
 - **Industry & Implementations:** 5 reference implementations lead (rows 1–5),
   then the McGuinness Mission-Bound blog series (rows 7–10, publication order:
@@ -440,6 +460,13 @@ Standard workflow (Claude Code + git):
     Rosenberg/White lineage (May 2025 vs Apr 2026); Hardt's community name
     (aauth.dev, a proposed OIDF WG) favours his. The corpus records both and
     takes no side.
+  - **Added 30 Nov 2026:** **"ATP" — three:** Lewis's `atp-core` (Industry),
+    `sharif-agent-transport-protocol` and `bates-atp` (Agent Transaction Protocol).
+    **"PACE" — two:** `nandakumar-agentproto-pace-authz` (Protocol for Agent
+    Communication Exchange, tracked) and Meunier's Web Bot Auth "PACE: Capability
+    Management for Agents" (`meunier-webbotauth-capacity-management`, untracked).
+    **"AID"** gains DNS-AID (`mozleywilliams-dawn-dnsaid`). **Resolved:** the `agent:`
+    URI collision — `kanojia-creduent-agent-uri` renamed its scheme to `creduent:`.
   - **Smaller tangles added 28 Oct 2026:** "PACT" is `laxsharma-pact`,
     `valverde-oauth-pact` and Decagon's PACT (three unrelated designs); the `agent:`
     URI scheme is registered by both `kanojia-creduent-agent-uri` and
@@ -456,7 +483,9 @@ Standard workflow (Claude Code + git):
     a draft, search existing titles *and summaries* for its headline artifact
     name, not just its acronym.** Adjacent but differently named:
     `jiang-oauth-intent-admission`, `sato-soos-idp`, `janbjer-div`, and the
-    Mission-Bound family's Mission Intent.
+    Mission-Bound family's Mission Intent. **Adjacent, added 30 Nov 2026:**
+    `williams-oauth-poi-core` (Proof-of-Intent) — by Paul Williams, **not** the Jeffrey
+    Williams of `williams-intent-token`.
 - **SUPERSEDED** — replaced by a re-slug. `sharif-payment-trust` (replaced by
   `sharif-attp`), plus the six pairs resolved 26 Aug 2026. **Two shapes, two
   treatments** — check which one you have before editing:
@@ -492,6 +521,15 @@ Standard workflow (Claude Code + git):
     firing) and `nandakumar-agent-sd-jwt` → `nandakumar-agent-sd-card`. Plus one
     from the WIMSE pass the same day: `hood-agtp-api` → `hood-agtp-methods`
     (derived edges only, so no fork).
+  - **Two more renamed in place 30 Nov 2026** (successors untracked):
+    `agentic-ai-usecases-requirements` → `ietf-agentproto-usecases-requirements` (the
+    first AGENTPROTO WG document) and `birkholz-verifiable-agent-conversations` →
+    `birkholz-vcon-ai-agent-extension`. The Birkholz node was **curated** (a `composes`
+    edge from the HUB), so the node-fork fix was applied to the JSON before rebuilding;
+    substrate held at 30. Separately `rfc7523bis` became **RFC 10070** and moved to the
+    Published RFCs tab (its node was workbook-origin, so no fork). **57 rows were
+    retitled in place** to current Datatracker titles (about 30 substantive, with
+    summaries re-derived) — fork-safe because every title still starts with its slug.
   - **⚠ A `replaces` relation that does not exist yet is not a negative result.**
     On 4 Sep 2026 this file recorded that Datatracker held **no** `replaces`
     relation between the individual and WG Web Bot Auth drafts despite identical
@@ -510,64 +548,65 @@ and `id-continuation-assertion` (-00, 3 Aug 2026).
 Still worth periodic checking: whether any of the 50 GitHub-only Mission-Bound
 family drafts get filed on Datatracker. **Two have been:** `draft-mcguinness-oauth-mission`
 and, on 22 Oct 2026, `draft-mcguinness-oauth-mission-resource-access` — re-verified
-28 Oct 2026 against all 52 manifest slugs. Re-check with the family-manifest slugs,
+30 Nov 2026 against all 52 manifest slugs (the manifest count is unchanged since 28 Oct). Re-check with the family-manifest slugs,
 and move any newly filed row out of the Mission-Bound tab.
 
-**Open watch items from the 28 Oct 2026 sweep:**
+**Open watch items (re-checked in the 30 Nov 2026 sweep):**
 
-- ~~Delegated SD-JWT WG -00~~ — **RESOLVED 2 Nov 2026:** `ietf-oauth-delegate-sd-jwt-00`
-  posted 30 Oct with the `replaces` relation; gco row renamed in place.
-- **AUDIT BoF at IETF 127** (`bofreq-kuhlewind-audit-…`, approved). A WG charter would
-  give every audit-record draft in the corpus a venue — check the BoF outcome.
-- **OAuth fine-grained-authorization design team** (`liu-oauth-authorization-schemas`,
-  47-message call for interest). The likeliest route to a first Complex Delegation
-  deliverable; watch for the design team forming or a milestone.
-- ~~Outcome of the 26 Oct OAuth interim on Mission-Bound Authorization~~ — **RESOLVED
-  2 Nov 2026** (minutes posted 1 Nov). Presented as a three-rule MVP — *Commit*
-  the approved authority set, *Narrow* (every derived set a subset), *Gate* (every
-  issuance checks the Mission is active) — with PAR as the request format and
-  Mission Status for revoke/suspend/resume/complete. Discussion judged Mission
-  *Shaping* (intent → authority set) the crux and probably not standards-track.
-  Next steps: "*seems like this would be a fit*", but the WG needs clearer scope
-  for what it would take on — and the minutes record that the **WG is feeling
-  fatigue around the number of proposals**. Still no milestone.
-- **AAuth naming and venue** (new 2 Nov 2026). Two protocols named AAuth (see
-  COLLISION); watch for a rename by either side and for the proposed OIDF AAuth WG.
-- **Offline attenuation-chain reconciliation before IETF 127** (new 2 Nov 2026).
-  AAT (`niyikiza-`), `asor-wimse-agent-delegation-chain` and `hulea-wimse-agent-mandate`
-  overlap with different subsumption rules, and AAT and asor differ by one hop on
-  `del_max_depth` under the same claim name. Niyikiza offered a cross-draft vector
-  comparison; `sweeney-wimse-credential-delegation-02` already adopted asor's
-  format. Watch for converged semantics or a merged draft.
-- **`mcguinness-oauth-resource-token-resp` adoption** (new 2 Nov 2026). The OAuth 2.1
-  editor proposed adopting it (oauth-v2-1 #215) so 2.1 can reference a `resource`
-  token-response parameter. An adoption call would be the first for a McGuinness
-  individual draft.
-- **WIMSE Expression of Interest on `carleton-workload-authz-grant`** (7 Oct interim).
-  Re-checked 2 Nov 2026: replies uniformly positive, **no chair conclusion yet**; the
-  draft went to -02 the same day and now scopes itself to workloads acting on their
-  own behalf (Anthropic, OpenAI, Okta, Defakto, Ping authors).
-- **WIMSE maturity events** (new 2 Nov 2026). `ietf-wimse-workload-identity-practices`
-  is in **IETF Last Call to 13 Nov 2026** (Informational) and
-  `ietf-wimse-http-signature` has **publication requested** (28 Oct, Proposed
-  Standard) — the first WIMSE documents to leave the WG. Check IESG outcomes.
-- **WPT vs access tokens** (new 2 Nov 2026). `ietf-wimse-wpt-02` forbids presenting a
-  WPT and an access token in one request; Cisco and AWS objected, Campbell defended it.
-  The resolution decides whether a WIMSE-authenticated agent can carry a delegated
-  OAuth token on the same call — watch s2s-protocol issue #284.
-- **Principal standing — one freshness boundary** (new 2 Nov 2026).
-  `jackson-wimse-evaluation-05` treats an input at exactly its max age as expired;
-  `gilda-audit-agent-audit-record-03` and the AIMS-thread vectors treat it as fresh.
-  Watch which way it settles across the three.
-- **`draft-dyer-delegation-token`** — referenced on the OAuth list (user-minted daily
-  grants with an authority ladder) but **not on Datatracker** (re-checked 2 Nov 2026).
-  Do not add a placeholder.
+- **Actor Profile adoption call** (new 30 Nov 2026). `mcguinness-oauth-actor-profile` was
+  presented to the joint OAuth/WIMSE session at IETF 127 (19 Nov); the chairs took a
+  sense of the room, and the minutes record that it is reasonable to seek clarification
+  before an adoption call. The `mw-oauth-actor-chain` authors are pushing their
+  declared-full profile as the starting text instead. Most list voices (Kasselman,
+  Campbell, Niyikiza) want a **narrow first document**. Watch for the OAuth chairs'
+  call — it would be the **first Complex Delegation adoption** and the first for a
+  McGuinness individual draft.
+- **WAG call for adoption — OPEN, closes 21 Dec 2026** (WIMSE; resolves the 28 Oct EoI
+  item). `carleton-workload-authz-grant`. Also watch Justin Richer's ID-JAG / WAG / TAG
+  taxonomy, which places the maintainer's own `fletcher-oauth-txn-token-chaining-profile`
+  as the transaction-scoped JAG.
+- **AUDIT second BoF** (replaces the IETF 127 BoF item). The 17 Nov BoF did **not**
+  produce a WG (form-a-WG poll 60 yes / 85 no); the AD expects a second BoF after the
+  charter is refined. The list reopens 3 Dec 2026. Pervasive monitoring (RFC 7258) is the
+  objection to answer.
+- **AGENTPROTO and DAWN — both chartered, both missed until now** (new 30 Nov 2026).
+  AGENTPROTO (8 Oct): architecture adoption due Feb 2027 (`manyfolks-agentproto-arch` is
+  the obvious candidate). DAWN (22 Oct): protocol to the IESG by Dec 2027. Watch for the
+  first DAWN WG document and which discovery corner it picks.
+- **Agent Principal Profiles** (new 30 Nov 2026) — proposed in Karl's 11 Nov post as the
+  bridge between ID-JAG and WAG; **not on Datatracker**. Do not add a placeholder.
+- **OAuth fine-grained-authorization design team** (`liu-oauth-authorization-schemas`).
+  No mention on the OAuth list in the 30 Nov window. Still no Complex Delegation milestone
+  (charter rev 06, the same three milestones).
+- **AAuth naming and venue.** Hardt's -12 is still not on Datatracker; Rosenberg presented
+  at IETF 127. Watch for the proposed OIDF AAuth WG.
+- **Offline attenuation-chain reconciliation.** An independent implementation report
+  (18 Nov) finds AAT and asor near wire-identical on chain linkage (`par_hash`,
+  `del_depth`), and Niyikiza says asor -03 now hashes the same bytes as AAT -02.
+  `nandakumar-wimse-delegator-bound-chains` adds a delegator-key binding. Watch for one
+  merged profile.
+- **`mcguinness-oauth-resource-token-resp` adoption.** Still -04, no call yet.
+- **WIMSE maturity.** `workload-identity-practices`: Last Call closed, now **Waiting for AD
+  Go-Ahead** (-09). `http-signature`: **AD Evaluation** (-09). `workload-creds`: IPR poll
+  done (17 Nov), so WGLC is likely next.
+- **WPT vs access tokens** (s2s-protocol #284). Discussed at the IETF 127 mic; Lombardo
+  (AWS) reopened it on the list on 27 Nov. Unresolved.
+- **Principal standing freshness boundary.** Sweeney (2 Nov) argued all three documents
+  should share the AIMS vectors' inclusive rule (age equal to the max is still fresh).
+  Not yet settled in `jackson-wimse-evaluation`.
+- **`draft-dyer-delegation-token`** — still not on Datatracker (re-checked 30 Nov 2026).
+- **Morrison take-in-full** — maintainer decision pending (see the author entry).
 - **Not a pending draft:** `draft-mcguinness-oauth-deferred-code`, linked from Karl's
   1 Nov list post, is a GitHub prototype repo for early DTR experiments that he
   calls "not publication-track". It is noted on the DTR row; do not watch for it.
 
-**Graph — REBUILT 2 Nov 2026.** Now 832 nodes / 1061 edges, in sync with the
-workbook (28 Oct: 823 / 1049, then 1054 after the two same-day follow-up commits;
+**Graph — REBUILT 30 Nov 2026.** Now **938 nodes / 1125 edges**: +101 nodes for the
+101 new rows, with substrate unchanged at 30 and collisions at 0, which confirms the
+Birkholz fork fix. Edges: 116 curated (unchanged), 682 `composes` (688 before;
+`MISSION_FAMILY` re-synced from a manifest whose `references` changed in 11 entries,
+notably `oauth-mission` dropping 17 as it narrowed to the MVP), and 327 derived
+(245 before). Verified idempotent by a second run with an identical checksum. Before
+that, REBUILT 2 Nov 2026 to 832 nodes / 1061 edges, in sync with the workbook (28 Oct: 823 / 1049, then 1054 after the two same-day follow-up commits;
 29 Sep: 725 / 952). The OAuth pass took it to 828 / 1058 (+7 / −2 nodes from five
 additions and two in-place renames, +4 derived edges); the WIMSE pass to 832 / 1061
 (+5 / −1 nodes, +5 / −2 derived edges). **19 Nov 2026:** the five core UCAN specs
@@ -597,7 +636,8 @@ Notes for future graph work:
   curated overlay's ability to match them. Both were needed for the
   `Mission-Bound (Pre-pub)` tab on 26 Aug 2026.
 - `MISSION_FAMILY` in `build_graph.py` mirrors the upstream `family-manifest.json`
-  (**re-synced 28 Oct 2026: 52 drafts**, taking `composes` edges 598 → 688; the
+  (**re-synced 30 Nov 2026: 52 drafts**, `references` changed in 11 entries, `composes`
+  688 → 682; on 28 Oct 2026 it took `composes` edges 598 → 688; the
   29 Sep re-sync was 47 drafts (587 → 598) and 4 Sep was 46 (373 → 587)). The
   tuple's dependency slot is the manifest's `references` field — the 28 Oct
   regeneration confirmed it, since every changed entry was a superset of the old. Re-sync it every sweep —
@@ -627,6 +667,64 @@ Notes for future graph work:
   them — so a clean substrate count does not mean no rows were retitled.
   **Always diff node / edge / substrate counts against the previous build and
   explain any delta before committing.**
+
+**30 Nov 2026 sweep — 807 → 908 sources (window 27 Oct–30 Nov, spanning IETF 127):**
+
+- **Governance outweighed the count again, and two events had sat unnoticed for weeks.**
+  **AGENTPROTO was chartered 8 Oct and DAWN on 22 Oct 2026.** The 28 Oct sweep missed
+  both because it read documents and two mailing lists, never group state. Both charters
+  are now rows, and AGENTPROTO's first WG document (`ietf-agentproto-usecases-requirements`)
+  replaced a tracked individual draft. At IETF 127:
+  - **WIMSE opened a WAG call for adoption** (closes 21 Dec).
+  - **The AUDIT BoF did not produce a WG**; a second BoF is expected.
+  - **Actor Profile was presented with an adoption call discussed**, contested on the list
+    by Actor Chain.
+  - **`rfc7523bis` became RFC 10070** — the second tracked draft to reach RFC status.
+  - **Still no Complex Delegation milestone.**
+- **+101 rows:** 95 drafts (2 charters and 21 take-in-full or governance rows; 72 from the
+  general sweep, selected from roughly 600 keyword candidates plus tracker and list
+  surfacing), 5 Control Plane posts and 1 Flanagan post (one in scope of four). The RFC
+  move nets zero. Take-in-full additions: McGuinness +4, Schrock +2, Morrison +12,
+  Sharif +1, Hopley +2, Kavian +1. Volume filers picked on merit: `das-` +2, Durga +2,
+  `nandakumar-` +5, Watts +1.
+- **Five method lessons, all measured this sweep:**
+  1. **Datatracker paging is unstable without `order_by`.** The first `time__gte` pull
+     returned 1558 "documents" with duplicates and silently dropped others. Re-fetched
+     with `order_by=id`, the window held **1998 distinct drafts**. `order_by=time`/`name`
+     return HTTP 400, so use `id`. Earlier sweeps paged the same way, so their windows
+     may have had holes; the tracker cross-check is what exposed this one.
+  2. **Check group state every sweep** (see Sweep sources). Two charters were missed.
+  3. **Build the "tracked" set from row URLs, not from slug mentions anywhere in
+     `build.py`.** About 100 slugs appear only in comments, as drafts that were dropped
+     or merely cross-referenced.
+  4. **The full revision check found 228 of 548 Datatracker rows stale** (117 by more
+     than one revision; many `sato-soos`, Schrock and Morrison rows untouched since
+     early September). It also found **57 retitles**, about 30 of them substantive —
+     `zhu-oauth-async-delegation` is now "Delegated Refresh Tokens",
+     `hawkins-scitt-attested-agent-payment` is a "Notice of Discontinuation", and
+     `kanojia`'s `agent:` scheme became `creduent:`. All were refreshed. Rows with a
+     substantive retitle had their summaries re-derived; **the others got a revision
+     note only, not an abstract re-diff** — that remains the gap for rows more than one
+     revision behind without a title change.
+  5. **Two take-in-full co-authorships were found only by person id:** `ashcroft-approval-record`
+     (Morrison) and `wei-schrock-clc-evidence-projection` (Schrock).
+- **Newly expired among tracked drafts (14):** the whole Vauban x402 family (six drafts,
+  26 Nov — the consolidation watch item ends with no successor),
+  `mcguinness-oauth-insufficient-claims` (28 Nov), `kahrer-oauth-client-challenge-protocol`,
+  `chen-oauth-roadmap`, `jimenez-agent-directory`, `abbott-mcp-ax`, `hori-agent-quality-graph`,
+  `li-dmsc-inf-architecture`, `sz-dmsc-iaip`. All tagged and kept.
+- **Mission-Bound:** the manifest still lists 52 drafts, with no new filings, but
+  `references` changed in 11 entries; `MISSION_FAMILY` re-synced.
+- **Deliberate exclusions worth knowing:** AGNTCY ADS/SLIM, the AGTP companions
+  (`hood-agentproto-*-over-agtp`, `hood-oauth-over-agtp`), the NMRG/OPSAWG network-agent
+  drafts, `meunier-webbotauth-capacity-management` (out of WBA charter; PACE collision
+  noted), `kelley-aipref-training-preference-signal` (a robots.txt preference, not
+  delegation), the evaluation-receipt drafts from Gruszka and `abak`, SCITT agent-trace
+  profiles (`bailey-`, `moore-scitt-ciris-*`, `durga-scitt-*`), `wang-ccs-runtime-verification`
+  (a profile of the tracked `correctover-ccs`), `luzhnov-ocx`, `elekula` linked-dialog,
+  `emelia-oauth-as-metadata-dpop-required`, `gerber-oauth-refresh-one-time-proofs`,
+  `parecki-oauth-userinfo-response` (generic OAuth), and the expired `veridom-omp*`,
+  `sovereign-svtp` and `miller-ztnp`.
 
 **2 Nov 2026 WIMSE list check — 798 → 802 sources (WIMSE list, 28 Oct–2 Nov):**
 
