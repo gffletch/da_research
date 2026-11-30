@@ -39,7 +39,7 @@ notes) and memory, and commit on a feature branch.
 `apply.py` was replayed on the pre-sweep `build.py` (commit `5179db0`) with the
 30 Nov inputs and reproduced the committed sweep. The only differences were the
 hand-edited Index descriptions and the line-wrap hyphens it now rejoins
-("agent-to- tool"); about 23 rows from that sweep still carry them.
+("agent-to- tool"). The 23 affected rows from that sweep were fixed the same day.
 
 ## Still manual
 
