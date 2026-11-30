@@ -40,6 +40,12 @@ at the repo root has it.
   between the `<script id="graph-data">` markers, leaving the inlined D3 bundle
   alone. Idempotent — re-running does not compound. Run `python build_graph.py`.
 
+**Sweep scripts — `sweep_tools/`** (added 30 Nov 2026). The full sweep pipeline:
+Datatracker window, keyword screen, author enumeration, tracker cross-check, IMAP
+lists, governance and minutes, web sources, the full revision/title/expiry audit,
+and `apply.py`, which writes rows into `build.py` from a per-sweep notes module.
+**Read `sweep_tools/README.md` and run these instead of rewriting them.**
+
 **Helper:**
 
 - `validate.py` — quick sanity check. Run after every edit. Loads workbook,
