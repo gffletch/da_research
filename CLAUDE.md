@@ -321,6 +321,15 @@ group_name, title, abstract, datatracker_url, date_seen`. Buckets are
 categories include `agent_identity`, `authorization`, `core_identity`,
 `trust_infrastructure`, `verifiable_claims`.
 
+**⚠ In practice it covers IETF drafts only — no W3C (checked 30 Nov 2026).** The
+repo's README says it watches IETF I-Ds *and W3C specifications*, but
+`config/default.yaml` and the daily workflow (`daily-ietf-watch.yml`) name no W3C
+source, and none of the sampled reports (Jul–Nov 2026) has a W3C row. Do not treat
+it as W3C coverage. Its non-`draft-` rows are fetch errors (blank bucket, `error`
+column set). It is also her only automated daily output on GitHub; her other
+repos are dormant. `sweep_tools/tracker_diff.py` uses the `read_now` bucket only,
+deliberately skipping `adjacent_watchlist` (~320 drafts in Nov 2026).
+
 **Use it as a recall check on our own discovery, not as a source to ingest.**
 Union the `base_name` column across all daily reports and diff against the
 corpus. The first run of this (26 Aug 2026, 45 reports back to 8 Jul 2026,
